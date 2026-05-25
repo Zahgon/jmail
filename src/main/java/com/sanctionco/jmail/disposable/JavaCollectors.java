@@ -10,19 +10,12 @@ import java.util.stream.Collector;
  * Internal usage only.
  */
 final class JavaCollectors {
-  private JavaCollectors() {
-  }
 
-  // Since JMail supports Java 8, copy Collectors.toUnmodifiableSet() from Java 10+
-  static <T> Collector<T, HashSet<T>, Set<T>> toUnmodifiableSet() {
-    return Collector.of(
-        HashSet::new,
-        Set::add,
-        (left, right) -> {
-          left.addAll(right);
-          return left;
-        },
-        Collections::unmodifiableSet
-    );
-  }
+    private JavaCollectors() {
+    }
+
+    // Since JMail supports Java 8, copy Collectors.toUnmodifiableSet() from Java 10+
+    static <T> Collector<T, HashSet<T>, Set<T>> toUnmodifiableSet() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }
